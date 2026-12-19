@@ -25,6 +25,9 @@ const TIER_RANK: Record<VerificationTier, number> = {
 };
 
 function simulateDelay(): Promise<void> {
+  if (typeof window === "undefined") {
+    return Promise.resolve();
+  }
   const ms = 300 + Math.floor(Math.random() * 250);
   return new Promise((resolve) => setTimeout(resolve, ms));
 }

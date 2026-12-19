@@ -36,24 +36,25 @@ export function ListingCard({ listing, variant = "grid" }: ListingCardProps) {
   }
 
   return (
-    <Link
-      href={`/listings/${listing.id}`}
+    <div
       className={cn(
         "group flex flex-col overflow-hidden rounded-xl border border-stone-200 bg-white transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md",
         variant === "compact" && "text-sm"
       )}
     >
-      {/* Square image */}
+      {/* Square image + overlays */}
       <div className="relative aspect-square w-full overflow-hidden bg-stone-100">
-        <img
-          src={primaryImage}
-          alt={`${listing.goat.breed} ${listing.goat.gender} goat — ${listing.goat.name}`}
-          className="size-full object-cover transition-transform duration-300 group-hover:scale-105"
-          loading="lazy"
-        />
+        <Link href={`/listings/${listing.id}`} className="block size-full">
+          <img
+            src={primaryImage}
+            alt={`${listing.goat.breed} ${listing.goat.gender} goat — ${listing.goat.name}`}
+            className="size-full object-cover transition-transform duration-300 group-hover:scale-105"
+            loading="lazy"
+          />
+        </Link>
 
         {/* Top-left Verification Badge */}
-        <div className="absolute top-2 left-2">
+        <div className="pointer-events-none absolute top-2 left-2">
           <VerificationBadge tier={listing.verificationTier} size="sm" />
         </div>
 
@@ -74,7 +75,7 @@ export function ListingCard({ listing, variant = "grid" }: ListingCardProps) {
 
         {/* Bottom-left Video indicator */}
         {hasVideo && (
-          <span className="absolute bottom-2 left-2 inline-flex items-center gap-1 rounded-full bg-stone-900/75 px-2 py-0.5 text-xs font-medium text-white">
+          <span className="pointer-events-none absolute bottom-2 left-2 inline-flex items-center gap-1 rounded-full bg-stone-900/75 px-2 py-0.5 text-xs font-medium text-white">
             <Play className="size-3 fill-white" />
             Video
           </span>
@@ -83,7 +84,7 @@ export function ListingCard({ listing, variant = "grid" }: ListingCardProps) {
 
       {/* Content */}
       <div className="flex flex-1 flex-col justify-between gap-2.5 p-3">
-        <div className="space-y-1.5">
+        <Link href={`/listings/${listing.id}`} className="block space-y-1.5">
           {/* Breed + Gender pill */}
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="rounded-md bg-stone-100 px-2 py-0.5 text-xs font-semibold text-stone-800">
@@ -122,19 +123,17 @@ export function ListingCard({ listing, variant = "grid" }: ListingCardProps) {
               </span>
             )}
           </div>
-        </div>
+        </Link>
 
-        {/* Contact buttons */}
+        {/* Contact buttons (outside Link to avoid nested <a>) */}
         {variant === "grid" && (
-          <div onClick={(e) => e.preventDefault()}>
-            <ContactButtons
-              listing={listing}
-              phone={farm?.phone}
-              variant="icon"
-            />
-          </div>
+          <ContactButtons
+            listing={listing}
+            phone={farm?.phone}
+            variant="icon"
+          />
         )}
       </div>
-    </Link>
+    </div>
   );
 }
