@@ -62,6 +62,32 @@
     "statsDistricts": "50+ districts",
     "statsFarmers": "Trusted by farmers",
     "ctaTitle": "Have goats to sell? List free",
-    "ctaButton": "Start selling"
+    "ctaButton": "Start selling",
+    "ctaSubtitle": "Create a digital Goat Passport in 2 minutes and reach verified buyers across Maharashtra.",
+    "popularBreeds": "Popular Breeds",
+    "allBreeds": "All breeds →",
+    "featuredTitle": "Featured Verified Goats",
+    "viewAll": "View all",
+    "howTitle": "How Savkar Works",
+    "step1Title": "1. Browse verified goats",
+    "step1Desc": "Filter by breed, live weight, per-kg rate, and Maharashtra district.",
+    "step2Title": "2. Check Goat Passport",
+    "step2Desc": "Inspect vaccination records, weight history, and farm verification tier.",
+    "step3Title": "3. Call or WhatsApp directly",
+    "step3Desc": "Connect directly with the farmer. Zero middlemen, fair transparent prices."
+  },
+  "howItWorks": {
+    "title": "How Savkar Works",
+    "subtitle": "Simple, trustworthy goat trading for Indian farmers and buyers.",
+    "item1Title": "Transparent per-kg pricing",
+    "item1Desc": "Every listing shows both the total price and the calculated ₹/kg rate based on live weight.",
+    "item2Title": "Digital Goat Passport",
+    "item2Desc": "View vaccination records, deworming dates, weight history, and QR-verified farm details.",
+    "item3Title": "3-Tier Verification",
+    "item3Desc": "Sellers progress from Google ✓ to Farm ✓ to Vet ✓✓ verified so buyers know who they are dealing with.",
+    "item4Title": "Direct Call & WhatsApp",
+    "item4Desc": "Zero commission. Call or message the farmer directly to inspect the goat and finalize pickup.",
+    "browseCta": "Browse Goats",
+    "sellCta": "Sell a Goat"
   }
 }

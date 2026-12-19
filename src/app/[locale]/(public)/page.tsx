@@ -22,18 +22,18 @@ export default async function HomePage({
   const steps = [
     {
       icon: Camera,
-      title: "1. Browse verified goats",
-      desc: "Filter by breed, live weight, per-kg rate, and Maharashtra district.",
+      title: t("step1Title"),
+      desc: t("step1Desc"),
     },
     {
       icon: FileCheck2,
-      title: "2. Check Goat Passport",
-      desc: "Inspect vaccination records, weight history, and farm verification tier.",
+      title: t("step2Title"),
+      desc: t("step2Desc"),
     },
     {
       icon: PhoneCall,
-      title: "3. Call or WhatsApp directly",
-      desc: "Connect directly with the farmer. Zero middlemen, fair transparent prices.",
+      title: t("step3Title"),
+      desc: t("step3Desc"),
     },
   ];
 
@@ -78,13 +78,13 @@ export default async function HomePage({
       <section className="mx-auto w-full max-w-7xl px-4 pt-8 sm:px-6">
         <div className="mb-3 flex items-center justify-between">
           <h2 className="text-lg font-bold text-stone-900 sm:text-xl">
-            Popular Breeds
+            {t("popularBreeds")}
           </h2>
           <Link
             href="/breeds"
             className="text-sm font-semibold text-primary hover:underline"
           >
-            All breeds →
+            {t("allBreeds")}
           </Link>
         </div>
         <div className="flex gap-2.5 overflow-x-auto pb-2">
@@ -107,13 +107,13 @@ export default async function HomePage({
       <section className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-12">
         <div className="mb-5 flex items-center justify-between">
           <h2 className="text-xl font-bold text-stone-900 sm:text-2xl">
-            Featured Verified Goats
+            {t("featuredTitle")}
           </h2>
           <Link
             href="/listings"
             className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline"
           >
-            View all <ArrowRight className="size-4" />
+            {t("viewAll")} <ArrowRight className="size-4" />
           </Link>
         </div>
         <ListingGrid listings={featured} />
@@ -123,7 +123,7 @@ export default async function HomePage({
       <section className="border-y border-stone-200 bg-white px-4 py-10 sm:px-6 sm:py-14">
         <div className="mx-auto max-w-6xl">
           <h2 className="mb-6 text-center text-xl font-bold text-stone-900 sm:text-2xl">
-            How Savkar Works
+            {t("howTitle")}
           </h2>
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
             {steps.map((step) => {
@@ -153,7 +153,7 @@ export default async function HomePage({
           <div>
             <h2 className="text-xl font-bold sm:text-2xl">{t("ctaTitle")}</h2>
             <p className="mt-1 text-sm text-green-100 sm:text-base">
-              Create a digital Goat Passport in 2 minutes and reach verified buyers across Maharashtra.
+              {t("ctaSubtitle")}
             </p>
           </div>
           <Link
