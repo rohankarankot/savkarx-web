@@ -87,3 +87,22 @@
     display: none !important;
   }
 }
+
+@keyframes marquee-rtl {
+  0% {
+    transform: translateX(100vw);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+.animate-marquee-rtl {
+  display: inline-flex;
+  width: max-content;
+  animation: marquee-rtl 18s linear infinite;
+}
+
+.animate-marquee-rtl:hover {
+  animation-play-state: paused;
+}

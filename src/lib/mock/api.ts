@@ -84,6 +84,17 @@ export async function getListings(
   if (params.farmId) {
     items = items.filter((l) => l.farmId === params.farmId);
   }
+  if (params.q && params.q.trim()) {
+    const query = params.q.trim().toLowerCase();
+    items = items.filter(
+      (l) =>
+        l.goat.name.toLowerCase().includes(query) ||
+        l.goat.breed.toLowerCase().includes(query) ||
+        l.district.toLowerCase().includes(query) ||
+        l.shortId.toLowerCase().includes(query) ||
+        l.goat.description.toLowerCase().includes(query)
+    );
+  }
   if (params.breeds && params.breeds.length > 0) {
     const normalized = params.breeds.map((b) => b.toLowerCase());
     items = items.filter(

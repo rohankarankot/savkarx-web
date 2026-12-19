@@ -177,6 +177,7 @@ export type ListingSortOption =
   | "verified_first";
 
 export interface ListingQueryParams {
+  q?: string;
   breeds?: string[];
   gender?: "any" | GoatGender;
   minWeight?: number;

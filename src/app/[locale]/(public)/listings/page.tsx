@@ -3,12 +3,14 @@
 import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
+import { Search } from "lucide-react";
 import { usePathname, useRouter } from "@/lib/i18n";
 import { getListings } from "@/lib/mock/api";
 import type { GoatGender, ListingSortOption } from "@/lib/mock/types";
 import { ListingFilters } from "@/components/listing/listing-filters";
 import { ListingGrid } from "@/components/listing/listing-grid";
 import { ListingGridSkeleton } from "@/components/shared/loading-skeleton";
+import { Input } from "@/components/ui/input";
 import {
   Select,
   SelectContent,
@@ -22,6 +24,7 @@ function BrowseContent() {
   const router = useRouter();
   const pathname = usePathname();
 
+  const q = searchParams.get("q") ?? "";
   const breeds = (searchParams.get("breed") ?? "").split(",").filter(Boolean);
   const gender = (searchParams.get("gender") ?? "any") as "any" | GoatGender;
   const minWeight = searchParams.get("minWeight")
@@ -44,6 +47,7 @@ function BrowseContent() {
   const { data: listings = [], isLoading } = useQuery({
     queryKey: [
       "listings",
+      q,
       breeds.join(","),
       gender,
       minWeight,
@@ -57,6 +61,7 @@ function BrowseContent() {
     ],
     queryFn: () =>
       getListings({
+        q,
         breeds,
         gender,
         minWeight,
@@ -69,6 +74,17 @@ function BrowseContent() {
         sort,
       }),
   });
+
+  function handleSearchChange(value: string) {
+    const next = new URLSearchParams(searchParams.toString());
+    if (!value.trim()) {
+      next.delete("q");
+    } else {
+      next.set("q", value);
+    }
+    const qs = next.toString();
+    router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+  }
 
   function handleSortChange(nextSort: string | null) {
     const next = new URLSearchParams(searchParams.toString());
@@ -100,13 +116,24 @@ function BrowseContent() {
 
         <div className="min-w-0 flex-1 space-y-4">
           {/* Top bar */}
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-stone-200 bg-white p-3">
-            <div className="flex items-center gap-3">
+          <div className="flex flex-col gap-3 rounded-xl border border-stone-200 bg-white p-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-1 items-center gap-2.5">
               <div className="lg:hidden">
                 <ListingFilters />
               </div>
-              <p className="text-sm font-semibold text-stone-700 sm:text-base">
-                {isLoading ? "Searching..." : `${listings.length} goats found`}
+              <div className="relative flex-1 sm:max-w-xs">
+                <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-stone-400" />
+                <Input
+                  type="search"
+                  value={q}
+                  onChange={(e) => handleSearchChange(e.target.value)}
+                  placeholder="Search goats..."
+                  aria-label="Search goats"
+                  className="min-h-11 rounded-xl bg-stone-50 pl-9 text-sm"
+                />
+              </div>
+              <p className="hidden text-sm font-semibold text-stone-700 sm:block">
+                {isLoading ? "Searching..." : `${listings.length} goats`}
               </p>
             </div>
 

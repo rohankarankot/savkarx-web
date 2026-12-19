@@ -56,19 +56,22 @@ export default async function HomePage({
         </div>
       </section>
 
-      {/* Stats Strip */}
-      <section className="border-b border-stone-200 bg-white px-4 py-5 sm:px-6">
-        <div className="mx-auto grid max-w-5xl grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-6">
-          <div className="flex items-center justify-center gap-2.5 text-sm font-semibold text-stone-800 sm:text-base">
-            <ShieldCheck className="size-5 text-primary" />
+      {/* Stats Marquee (right to left) */}
+      <section
+        aria-label="Platform highlights"
+        className="overflow-hidden border-b border-stone-200 bg-white py-4"
+      >
+        <div className="animate-marquee-rtl items-center gap-10 motion-reduce:animate-none sm:gap-16">
+          <div className="flex items-center gap-2.5 whitespace-nowrap text-sm font-semibold text-stone-800 sm:text-base">
+            <ShieldCheck className="size-5 shrink-0 text-primary" />
             <span>{t("statsGoats")}</span>
           </div>
-          <div className="flex items-center justify-center gap-2.5 text-sm font-semibold text-stone-800 sm:text-base">
-            <MapPin className="size-5 text-primary" />
+          <div className="flex items-center gap-2.5 whitespace-nowrap text-sm font-semibold text-stone-800 sm:text-base">
+            <MapPin className="size-5 shrink-0 text-primary" />
             <span>{t("statsDistricts")}</span>
           </div>
-          <div className="flex items-center justify-center gap-2.5 text-sm font-semibold text-stone-800 sm:text-base">
-            <Users className="size-5 text-primary" />
+          <div className="flex items-center gap-2.5 whitespace-nowrap text-sm font-semibold text-stone-800 sm:text-base">
+            <Users className="size-5 shrink-0 text-primary" />
             <span>{t("statsFarmers")}</span>
           </div>
         </div>
