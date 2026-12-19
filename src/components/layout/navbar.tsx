@@ -100,7 +100,7 @@ export function Navbar() {
 
         {/* Desktop Actions */}
         <div className="hidden items-center gap-3 md:flex">
-          <LanguageSwitcher />
+          <LanguageSwitcher iconOnly />
           {isAuthenticated && user ? (
             <DropdownMenu>
               <DropdownMenuTrigger
@@ -168,7 +168,7 @@ export function Navbar() {
 
         {/* Mobile Actions */}
         <div className="flex items-center gap-2 md:hidden">
-          <LanguageSwitcher compact />
+          <LanguageSwitcher iconOnly />
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger
               render={

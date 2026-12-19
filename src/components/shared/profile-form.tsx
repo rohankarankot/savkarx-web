@@ -69,13 +69,29 @@ export function ProfileForm() {
 
   return (
     <div className="max-w-2xl space-y-6">
-      <div>
-        <h1 className="text-2xl font-extrabold text-stone-900 sm:text-3xl">
-          Profile Settings
-        </h1>
-        <p className="text-base text-stone-600">
-          Manage your contact details and preferred language.
-        </p>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-extrabold text-stone-900 sm:text-3xl">
+            Profile Settings
+          </h1>
+          <p className="text-base text-stone-600">
+            Manage your contact details and preferred language.
+          </p>
+        </div>
+
+        {/* Desktop Logout */}
+        <Button
+          type="button"
+          variant="outline"
+          onClick={() => {
+            signOut();
+            router.push("/");
+          }}
+          className="hidden min-h-11 gap-2 rounded-xl border-red-200 bg-red-50/50 px-4 text-sm font-semibold text-destructive hover:bg-red-50 sm:inline-flex"
+        >
+          <LogOut className="size-4" />
+          Sign out
+        </Button>
       </div>
 
       <form
@@ -183,19 +199,21 @@ export function ProfileForm() {
         </Button>
       </div>
 
-      {/* Sign out */}
-      <Button
-        type="button"
-        variant="destructive"
-        onClick={() => {
-          signOut();
-          router.push("/");
-        }}
-        className="min-h-11 gap-2 rounded-xl px-5 text-base font-semibold normal-case tracking-normal"
-      >
-        <LogOut className="size-4" />
-        Sign out
-      </Button>
+      {/* Mobile Logout Card */}
+      <div className="rounded-2xl border border-stone-200 bg-white p-4 sm:hidden">
+        <Button
+          type="button"
+          variant="destructive"
+          onClick={() => {
+            signOut();
+            router.push("/");
+          }}
+          className="min-h-12 w-full gap-2 rounded-xl text-base font-semibold"
+        >
+          <LogOut className="size-4" />
+          Sign out
+        </Button>
+      </div>
     </div>
   );
 }

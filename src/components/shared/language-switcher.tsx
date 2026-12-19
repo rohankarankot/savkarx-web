@@ -11,7 +11,13 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
 
-export function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
+export function LanguageSwitcher({
+  compact = false,
+  iconOnly = false,
+}: {
+  compact?: boolean;
+  iconOnly?: boolean;
+}) {
   const locale = useLocale() as Locale;
   const router = useRouter();
   const pathname = usePathname();
@@ -26,12 +32,18 @@ export function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
         render={
           <Button
             variant="outline"
-            size="sm"
+            size={iconOnly ? "icon" : "sm"}
             aria-label="Switch language"
-            className="min-h-11 gap-1.5 rounded-lg border-stone-200 px-3 text-sm font-medium normal-case tracking-normal"
+            className={
+              iconOnly
+                ? "size-11 rounded-xl border-stone-200"
+                : "min-h-11 gap-1.5 rounded-xl border-stone-200 px-3 text-sm font-medium"
+            }
           >
             <Globe className="size-4 text-primary" />
-            <span>{compact ? locale.toUpperCase() : LOCALE_LABELS[locale]}</span>
+            {!iconOnly && (
+              <span>{compact ? locale.toUpperCase() : LOCALE_LABELS[locale]}</span>
+            )}
           </Button>
         }
       />
