@@ -1,0 +1,67 @@
+{
+  "common": {
+    "brandName": "Savkar Goat Farm",
+    "brandShort": "Savkar",
+    "tagline": "Made for Indian farmers",
+    "loading": "Loading...",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "view": "View",
+    "search": "Search",
+    "clearFilters": "Clear filters",
+    "perKg": "/kg",
+    "months": "months",
+    "kg": "kg",
+    "call": "Call",
+    "whatsapp": "WhatsApp",
+    "back": "Back",
+    "continue": "Continue",
+    "submit": "Submit",
+    "comingSoon": "Coming soon"
+  },
+  "nav": {
+    "home": "Home",
+    "browse": "Browse",
+    "sell": "Sell",
+    "howItWorks": "How it works",
+    "breeds": "Breeds",
+    "about": "About",
+    "contact": "Contact",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "dashboard": "Dashboard",
+    "saved": "Saved",
+    "alerts": "Alerts",
+    "inquiries": "Inquiries",
+    "profile": "Profile",
+    "sellerDashboard": "Seller Dashboard"
+  },
+  "status": {
+    "draft": "Draft",
+    "active": "Active",
+    "reserved": "Reserved",
+    "sold": "Sold",
+    "expired": "Expired"
+  },
+  "verification": {
+    "google": "Google ✓",
+    "farm": "Farm ✓",
+    "vet": "Vet ✓✓"
+  },
+  "landing": {
+    "heroTitle": "Buy & sell goats across India. Verified. Fair prices.",
+    "heroSubtitle": "Direct from trusted farmers with transparent per-kg pricing and health passports.",
+    "breedPlaceholder": "Select breed",
+    "districtPlaceholder": "Select district",
+    "searchCta": "Search goats",
+    "statsGoats": "1,000+ verified goats",
+    "statsDistricts": "50+ districts",
+    "statsFarmers": "Trusted by farmers",
+    "ctaTitle": "Have goats to sell? List free",
+    "ctaButton": "Start selling"
+  }
+}

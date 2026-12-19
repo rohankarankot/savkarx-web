@@ -1,0 +1,67 @@
+{
+  "common": {
+    "brandName": "सावकार शेळी फार्म",
+    "brandShort": "सावकार",
+    "tagline": "भारतीय शेतकऱ्यांसाठी बनवलेले",
+    "loading": "लोड होत आहे...",
+    "save": "जतन करा",
+    "cancel": "रद्द करा",
+    "delete": "हटवा",
+    "edit": "संपादित करा",
+    "view": "पहा",
+    "search": "शोधा",
+    "clearFilters": "फिल्टर काढा",
+    "perKg": "/किलो",
+    "months": "महिने",
+    "kg": "किलो",
+    "call": "कॉल करा",
+    "whatsapp": "व्हॉट्सअॅप",
+    "back": "मागे",
+    "continue": "पुढे जा",
+    "submit": "सबमिट करा",
+    "comingSoon": "लवकरच येत आहे"
+  },
+  "nav": {
+    "home": "मुख्यपृष्ठ",
+    "browse": "शोध घ्या",
+    "sell": "विका",
+    "howItWorks": "हे कसे कार्य करते",
+    "breeds": "जाती",
+    "about": "आमच्याबद्दल",
+    "contact": "संपर्क",
+    "privacy": "गोपनीयता",
+    "terms": "अटी व शर्ती",
+    "signIn": "साइन इन करा",
+    "signOut": "साइन आउट",
+    "dashboard": "डॅशबोर्ड",
+    "saved": "जतन केलेले",
+    "alerts": "अलर्ट्स",
+    "inquiries": "चौकशी",
+    "profile": "प्रोफाइल",
+    "sellerDashboard": "विक्रेता डॅशबोर्ड"
+  },
+  "status": {
+    "draft": "मसुदा",
+    "active": "सक्रिय",
+    "reserved": "राखीव",
+    "sold": "विकले",
+    "expired": "कालबाह्य"
+  },
+  "verification": {
+    "google": "Google ✓",
+    "farm": "फार्म ✓",
+    "vet": "पशुवैद्यकीय ✓✓"
+  },
+  "landing": {
+    "heroTitle": "संपूर्ण भारतात शेळ्या खरेदी आणि विक्री करा. पडताळणीकृत. योग्य दर.",
+    "heroSubtitle": "पारदर्शक प्रति-किलो दर आणि आरोग्य पासपोर्टसह थेट विश्वासू शेतकऱ्यांकडून.",
+    "breedPlaceholder": "जात निवडा",
+    "districtPlaceholder": "जिल्हा निवडा",
+    "searchCta": "शेळ्या शोधा",
+    "statsGoats": "1,000+ पडताळणीकृत शेळ्या",
+    "statsDistricts": "50+ जिल्हे",
+    "statsFarmers": "शेतकऱ्यांचा विश्वास",
+    "ctaTitle": "विक्रीसाठी शेळ्या आहेत? मोफत नोंदणी करा",
+    "ctaButton": "विक्री सुरू करा"
+  }
+}
