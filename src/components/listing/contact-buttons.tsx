@@ -48,12 +48,12 @@ export function ContactButtons({
 
   if (variant === "icon") {
     return (
-      <div className={cn("grid grid-cols-2 gap-2", className)}>
+      <div className={cn("grid grid-cols-2 gap-1.5", className)}>
         <a
           href={`tel:${phone}`}
           onClick={handleCall}
           aria-label={`Call seller about ${listing.goat.name}`}
-          className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-stone-200 bg-white px-2 text-xs font-semibold text-stone-800 transition-colors hover:bg-stone-50"
+          className="inline-flex h-8 items-center justify-center gap-1 rounded-lg border border-stone-200 bg-transparent px-2 text-xs font-semibold text-stone-800 transition-colors hover:bg-stone-50 sm:bg-white"
         >
           <PhoneCall className="size-4 shrink-0 text-primary" />
           <span className="hidden sm:inline">Call</span>
@@ -64,7 +64,7 @@ export function ContactButtons({
           rel="noopener noreferrer"
           onClick={handleWhatsApp}
           aria-label={`WhatsApp seller about ${listing.goat.name}`}
-          className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-green-700 px-2 text-xs font-semibold text-white transition-colors hover:bg-green-800"
+          className="inline-flex h-8 items-center justify-center gap-1 rounded-lg border border-transparent bg-green-700 px-2 text-xs font-semibold text-white transition-colors hover:bg-green-800"
         >
           <MessageCircle className="size-4 shrink-0" />
           <span className="hidden sm:inline">WhatsApp</span>

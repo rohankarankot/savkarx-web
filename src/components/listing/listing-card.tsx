@@ -1,7 +1,7 @@
 "use client";
 
 import type { MouseEvent } from "react";
-import { Heart, MapPin, Play, Star } from "lucide-react";
+import { Heart, MapPin, Mars, Play, Star, Venus } from "lucide-react";
 import { toast } from "sonner";
 import { Link } from "@/lib/i18n";
 import { SEED_FARMS } from "@/lib/mock/data";
@@ -90,8 +90,22 @@ export function ListingCard({ listing, variant = "grid" }: ListingCardProps) {
             <span className="rounded-md bg-stone-100 px-2 py-0.5 text-xs font-semibold text-stone-800">
               {listing.goat.breed}
             </span>
-            <span className="rounded-md bg-green-50 px-2 py-0.5 text-xs font-medium capitalize text-green-800">
-              {listing.goat.gender}
+            <span
+              aria-label={listing.goat.gender}
+              title={listing.goat.gender}
+              className={cn(
+                "inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-medium capitalize",
+                listing.goat.gender === "female"
+                  ? "bg-pink-50 text-pink-600"
+                  : "bg-green-50 text-green-800"
+              )}
+            >
+              {listing.goat.gender === "male" ? (
+                <Mars className="size-3.5 sm:hidden" aria-hidden="true" />
+              ) : (
+                <Venus className="size-3.5 text-pink-600 sm:hidden" aria-hidden="true" />
+              )}
+              <span className="hidden sm:inline">{listing.goat.gender}</span>
             </span>
           </div>
 

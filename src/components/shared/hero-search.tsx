@@ -285,13 +285,23 @@ export function HeroSearch({
               </label>
             </div>
 
-            <Button
-              type="submit"
-              className="min-h-12 w-full gap-2 rounded-xl bg-amber-500 text-base font-bold text-stone-950 hover:bg-amber-400"
-            >
-              <Search className="size-4" />
-              <span>{searchLabel}</span>
-            </Button>
+            <div className="space-y-2.5">
+              <Button
+                type="submit"
+                className="min-h-12 w-full gap-2 rounded-xl bg-amber-500 text-base font-bold text-stone-950 hover:bg-amber-400"
+              >
+                <Search className="size-4" />
+                <span>{searchLabel}</span>
+              </Button>
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => setSheetOpen(false)}
+                className="min-h-11 w-full rounded-xl text-base font-semibold"
+              >
+                Cancel
+              </Button>
+            </div>
           </form>
         </SheetContent>
       </Sheet>

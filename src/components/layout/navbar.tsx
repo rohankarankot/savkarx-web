@@ -2,8 +2,22 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { Menu, Plus, User as UserIcon, LogOut, LayoutDashboard, Store } from "lucide-react";
-import { Link, useRouter } from "@/lib/i18n";
+import {
+  Menu,
+  Plus,
+  User as UserIcon,
+  LogOut,
+  LayoutDashboard,
+  Store,
+  Search,
+  HelpCircle,
+  BookOpen,
+  Bookmark,
+  Bell,
+  ChevronRight,
+} from "lucide-react";
+import { Link, usePathname, useRouter } from "@/lib/i18n";
+import { cn } from "@/lib/utils";
 import { useMockAuth } from "@/lib/mock/auth";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -28,6 +42,7 @@ export function Navbar() {
   const tCommon = useTranslations("common");
   const { user, isAuthenticated, signOut } = useMockAuth();
   const router = useRouter();
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
   const initials = user?.name
@@ -167,59 +182,136 @@ export function Navbar() {
                 </Button>
               }
             />
-            <SheetContent side="right" className="w-80 bg-white p-6">
-              <SheetHeader className="text-left">
-                <SheetTitle className="text-xl font-bold text-primary">
-                  {tCommon("brandName")}
-                </SheetTitle>
-              </SheetHeader>
-              <div className="mt-6 flex flex-col gap-2">
-                <Link
-                  href="/listings"
-                  onClick={() => setOpen(false)}
-                  className="flex min-h-11 items-center rounded-xl px-3 text-base font-medium text-stone-800 hover:bg-stone-100"
-                >
-                  {t("browse")}
-                </Link>
-                <Link
-                  href="/sell"
-                  onClick={() => setOpen(false)}
-                  className="flex min-h-11 items-center rounded-xl px-3 text-base font-medium text-stone-800 hover:bg-stone-100"
-                >
-                  {t("sell")}
-                </Link>
-                <Link
-                  href="/how-it-works"
-                  onClick={() => setOpen(false)}
-                  className="flex min-h-11 items-center rounded-xl px-3 text-base font-medium text-stone-800 hover:bg-stone-100"
-                >
-                  {t("howItWorks")}
-                </Link>
-                <Link
-                  href="/breeds"
-                  onClick={() => setOpen(false)}
-                  className="flex min-h-11 items-center rounded-xl px-3 text-base font-medium text-stone-800 hover:bg-stone-100"
-                >
-                  {t("breeds")}
-                </Link>
-                <div className="my-3 border-t border-stone-200" />
+            <SheetContent
+              side="right"
+              className="flex w-[85vw] max-w-sm flex-col justify-between bg-stone-50 p-0"
+            >
+              <div>
+                {/* Drawer Header */}
+                <SheetHeader className="border-b border-stone-200 bg-white px-5 py-4 text-left">
+                  <SheetTitle className="flex items-center gap-2.5 text-lg font-extrabold text-primary">
+                    <span className="flex size-9 items-center justify-center rounded-xl bg-primary text-sm font-extrabold text-white">
+                      S
+                    </span>
+                    <div className="min-w-0">
+                      <p className="truncate leading-tight">{tCommon("brandName")}</p>
+                      <p className="text-xs font-normal text-stone-500">
+                        {tCommon("tagline")}
+                      </p>
+                    </div>
+                  </SheetTitle>
+                </SheetHeader>
+
+                <div className="space-y-5 p-4">
+                  {/* User Summary Card (when signed in) */}
+                  {isAuthenticated && user && (
+                    <div className="flex items-center gap-3 rounded-2xl border border-stone-200 bg-white p-3.5 shadow-xs">
+                      <Avatar className="size-11 border border-stone-200">
+                        <AvatarImage src={user.avatar} alt={user.name} />
+                        <AvatarFallback>{initials}</AvatarFallback>
+                      </Avatar>
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate text-sm font-bold text-stone-900">
+                          {user.name}
+                        </p>
+                        <p className="truncate text-xs text-stone-500">
+                          {user.district} ·{" "}
+                          <span className="capitalize">{user.role}</span>
+                        </p>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Marketplace Links */}
+                  <div className="space-y-1">
+                    <p className="px-2 text-xs font-semibold uppercase tracking-wider text-stone-400">
+                      Marketplace
+                    </p>
+                    <div className="space-y-1 rounded-2xl border border-stone-200 bg-white p-1.5">
+                      {[
+                        { href: "/listings", label: t("browse"), icon: Search },
+                        { href: "/sell", label: t("sell"), icon: Store },
+                        { href: "/how-it-works", label: t("howItWorks"), icon: HelpCircle },
+                        { href: "/breeds", label: t("breeds"), icon: BookOpen },
+                      ].map((item) => {
+                        const Icon = item.icon;
+                        const active = pathname.startsWith(item.href);
+                        return (
+                          <Link
+                            key={item.href}
+                            href={item.href}
+                            onClick={() => setOpen(false)}
+                            className={cn(
+                              "flex min-h-11 items-center justify-between rounded-xl px-3 text-sm font-semibold transition-colors",
+                              active
+                                ? "bg-green-50 text-primary"
+                                : "text-stone-700 hover:bg-stone-50"
+                            )}
+                          >
+                            <span className="flex items-center gap-3">
+                              <Icon className="size-4 shrink-0" />
+                              {item.label}
+                            </span>
+                            <ChevronRight className="size-4 text-stone-300" />
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {/* Account Links (when signed in) */}
+                  {isAuthenticated && user && (
+                    <div className="space-y-1">
+                      <p className="px-2 text-xs font-semibold uppercase tracking-wider text-stone-400">
+                        Account
+                      </p>
+                      <div className="space-y-1 rounded-2xl border border-stone-200 bg-white p-1.5">
+                        {[
+                          { href: "/dashboard", label: t("dashboard"), icon: LayoutDashboard },
+                          { href: "/saved", label: t("saved"), icon: Bookmark },
+                          { href: "/alerts", label: t("alerts"), icon: Bell },
+                          { href: "/profile", label: t("profile"), icon: UserIcon },
+                        ].map((item) => {
+                          const Icon = item.icon;
+                          const active = pathname === item.href;
+                          return (
+                            <Link
+                              key={item.href}
+                              href={item.href}
+                              onClick={() => setOpen(false)}
+                              className={cn(
+                                "flex min-h-11 items-center justify-between rounded-xl px-3 text-sm font-semibold transition-colors",
+                                active
+                                  ? "bg-green-50 text-primary"
+                                  : "text-stone-700 hover:bg-stone-50"
+                              )}
+                            >
+                              <span className="flex items-center gap-3">
+                                <Icon className="size-4 shrink-0" />
+                                {item.label}
+                              </span>
+                              <ChevronRight className="size-4 text-stone-300" />
+                            </Link>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              {/* Drawer Footer */}
+              <div className="space-y-2.5 border-t border-stone-200 bg-white p-4">
                 {isAuthenticated && user ? (
                   <>
-                    <Link
-                      href="/dashboard"
-                      onClick={() => setOpen(false)}
-                      className="flex min-h-11 items-center rounded-xl px-3 text-base font-medium text-stone-800 hover:bg-stone-100"
-                    >
-                      {t("dashboard")}
-                    </Link>
                     {isSeller && (
                       <Link
                         href="/sell/goats/new"
                         onClick={() => setOpen(false)}
-                        className="flex min-h-11 items-center gap-2 rounded-xl bg-primary px-4 text-base font-semibold text-white"
+                        className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-amber-500 px-4 text-sm font-bold text-stone-950 hover:bg-amber-400"
                       >
                         <Plus className="size-4" />
-                        {t("sell")}
+                        Add New Goat
                       </Link>
                     )}
                     <button
@@ -229,8 +321,9 @@ export function Navbar() {
                         setOpen(false);
                         router.push("/");
                       }}
-                      className="flex min-h-11 items-center rounded-xl px-3 text-left text-base font-medium text-destructive hover:bg-red-50"
+                      className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-red-200 bg-red-50/60 px-4 text-sm font-semibold text-destructive hover:bg-red-50"
                     >
+                      <LogOut className="size-4" />
                       {t("signOut")}
                     </button>
                   </>
@@ -238,7 +331,7 @@ export function Navbar() {
                   <Link
                     href="/auth/signin"
                     onClick={() => setOpen(false)}
-                    className="flex min-h-11 items-center justify-center rounded-xl bg-amber-500 px-4 text-base font-semibold text-stone-900"
+                    className="flex min-h-11 w-full items-center justify-center rounded-xl bg-amber-500 px-4 text-base font-bold text-stone-950 hover:bg-amber-400"
                   >
                     {t("signIn")}
                   </Link>

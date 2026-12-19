@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Flag, FileBadge2, MapPin, Play, ChevronRight } from "lucide-react";
+import { Flag, FileBadge2, MapPin, Mars, Play, ChevronRight, Venus } from "lucide-react";
 import { toast } from "sonner";
 import { Link } from "@/lib/i18n";
 import { submitReport } from "@/lib/mock/api";
@@ -147,10 +147,23 @@ export function ListingDetailClient({
 
           {/* Title & Price (Mobile-visible) */}
           <div className="space-y-3 rounded-xl border border-stone-200 bg-white p-5">
-            <h1 className="text-2xl font-extrabold text-stone-900 sm:text-3xl">
-              {listing.goat.breed}{" "}
-              <span className="capitalize">{listing.goat.gender}</span> ·{" "}
-              {listing.goat.ageMonths} months · {listing.goat.weightKg} kg
+            <h1 className="flex flex-wrap items-center gap-x-2 text-2xl font-extrabold text-stone-900 sm:text-3xl">
+              <span>{listing.goat.breed}</span>
+              <span
+                aria-label={listing.goat.gender}
+                title={listing.goat.gender}
+                className="inline-flex items-center capitalize"
+              >
+                {listing.goat.gender === "male" ? (
+                  <Mars className="size-6 text-primary sm:hidden" aria-hidden="true" />
+                ) : (
+                  <Venus className="size-6 text-pink-600 sm:hidden" aria-hidden="true" />
+                )}
+                <span className="hidden sm:inline">{listing.goat.gender}</span>
+              </span>
+              <span>
+                · {listing.goat.ageMonths} months · {listing.goat.weightKg} kg
+              </span>
             </h1>
 
             <div className="flex flex-wrap items-baseline gap-3">
