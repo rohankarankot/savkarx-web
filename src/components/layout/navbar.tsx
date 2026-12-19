@@ -4,7 +4,6 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import {
   Menu,
-  Plus,
   User as UserIcon,
   LogOut,
   LayoutDashboard,
@@ -184,25 +183,24 @@ export function Navbar() {
             />
             <SheetContent
               side="right"
-              className="flex w-[85vw] max-w-sm flex-col justify-between bg-stone-50 p-0"
+              className="flex h-full w-[85vw] max-w-sm flex-col overflow-hidden bg-stone-50 p-0"
             >
-              <div>
-                {/* Drawer Header */}
-                <SheetHeader className="border-b border-stone-200 bg-white px-5 py-4 text-left">
-                  <SheetTitle className="flex items-center gap-2.5 text-lg font-extrabold text-primary">
-                    <span className="flex size-9 items-center justify-center rounded-xl bg-primary text-sm font-extrabold text-white">
-                      S
-                    </span>
-                    <div className="min-w-0">
-                      <p className="truncate leading-tight">{tCommon("brandName")}</p>
-                      <p className="text-xs font-normal text-stone-500">
-                        {tCommon("tagline")}
-                      </p>
-                    </div>
-                  </SheetTitle>
-                </SheetHeader>
+              {/* Drawer Header */}
+              <SheetHeader className="shrink-0 border-b border-stone-200 bg-white px-5 py-4 text-left">
+                <SheetTitle className="flex items-center gap-2.5 text-lg font-extrabold text-primary">
+                  <span className="flex size-9 items-center justify-center rounded-xl bg-primary text-sm font-extrabold text-white">
+                    S
+                  </span>
+                  <div className="min-w-0">
+                    <p className="truncate leading-tight">{tCommon("brandName")}</p>
+                    <p className="text-xs font-normal text-stone-500">
+                      {tCommon("tagline")}
+                    </p>
+                  </div>
+                </SheetTitle>
+              </SheetHeader>
 
-                <div className="space-y-5 p-4">
+              <div className="min-h-0 flex-1 space-y-5 overflow-y-auto p-4">
                   {/* User Summary Card (when signed in) */}
                   {isAuthenticated && user && (
                     <div className="flex items-center gap-3 rounded-2xl border border-stone-200 bg-white p-3.5 shadow-xs">
@@ -297,36 +295,23 @@ export function Navbar() {
                       </div>
                     </div>
                   )}
-                </div>
               </div>
 
               {/* Drawer Footer */}
-              <div className="space-y-2.5 border-t border-stone-200 bg-white p-4">
+              <div className="shrink-0 space-y-2.5 border-t border-stone-200 bg-white p-4">
                 {isAuthenticated && user ? (
-                  <>
-                    {isSeller && (
-                      <Link
-                        href="/sell/goats/new"
-                        onClick={() => setOpen(false)}
-                        className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-amber-500 px-4 text-sm font-bold text-stone-950 hover:bg-amber-400"
-                      >
-                        <Plus className="size-4" />
-                        Add New Goat
-                      </Link>
-                    )}
-                    <button
-                      type="button"
-                      onClick={() => {
-                        signOut();
-                        setOpen(false);
-                        router.push("/");
-                      }}
-                      className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-red-200 bg-red-50/60 px-4 text-sm font-semibold text-destructive hover:bg-red-50"
-                    >
-                      <LogOut className="size-4" />
-                      {t("signOut")}
-                    </button>
-                  </>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      signOut();
+                      setOpen(false);
+                      router.push("/");
+                    }}
+                    className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-red-200 bg-red-50/60 px-4 text-sm font-semibold text-destructive hover:bg-red-50"
+                  >
+                    <LogOut className="size-4" />
+                    {t("signOut")}
+                  </button>
                 ) : (
                   <Link
                     href="/auth/signin"
