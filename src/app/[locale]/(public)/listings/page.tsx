@@ -3,13 +3,14 @@
 import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
-import { Search } from "lucide-react";
+import { ChevronLeft, ChevronRight, Search } from "lucide-react";
 import { usePathname, useRouter } from "@/lib/i18n";
 import { getListings } from "@/lib/mock/api";
 import type { GoatGender, ListingSortOption } from "@/lib/mock/types";
 import { ListingFilters } from "@/components/listing/listing-filters";
 import { ListingGrid } from "@/components/listing/listing-grid";
 import { ListingGridSkeleton } from "@/components/shared/loading-skeleton";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
   Select,
@@ -43,6 +44,8 @@ function BrowseContent() {
   const verifiedOnly = searchParams.get("verified") === "true";
   const hasVideo = searchParams.get("video") === "true";
   const sort = (searchParams.get("sort") ?? "newest") as ListingSortOption;
+  const pageParam = Math.max(1, Number(searchParams.get("page") ?? 1) || 1);
+  const PAGE_SIZE = 12;
 
   const { data: listings = [], isLoading } = useQuery({
     queryKey: [
@@ -75,8 +78,27 @@ function BrowseContent() {
       }),
   });
 
+  const totalPages = Math.max(1, Math.ceil(listings.length / PAGE_SIZE));
+  const currentPage = Math.min(pageParam, totalPages);
+  const paginatedListings = listings.slice(
+    (currentPage - 1) * PAGE_SIZE,
+    currentPage * PAGE_SIZE
+  );
+
+  function handlePageChange(nextPage: number) {
+    const next = new URLSearchParams(searchParams.toString());
+    if (nextPage <= 1) {
+      next.delete("page");
+    } else {
+      next.set("page", String(nextPage));
+    }
+    const qs = next.toString();
+    router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: true });
+  }
+
   function handleSearchChange(value: string) {
     const next = new URLSearchParams(searchParams.toString());
+    next.delete("page");
     if (!value.trim()) {
       next.delete("q");
     } else {
@@ -88,6 +110,7 @@ function BrowseContent() {
 
   function handleSortChange(nextSort: string | null) {
     const next = new URLSearchParams(searchParams.toString());
+    next.delete("page");
     if (!nextSort || nextSort === "newest") {
       next.delete("sort");
     } else {
@@ -159,10 +182,63 @@ function BrowseContent() {
           </div>
 
           <ListingGrid
-            listings={listings}
+            listings={paginatedListings}
             isLoading={isLoading}
             onClearFilters={() => router.replace(pathname)}
           />
+
+          {/* Pagination */}
+          {!isLoading && totalPages > 1 && (
+            <nav
+              aria-label="Pagination"
+              className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-stone-200 bg-white p-3"
+            >
+              <p className="text-sm text-stone-600">
+                Page <span className="font-semibold text-stone-900">{currentPage}</span> of{" "}
+                <span className="font-semibold text-stone-900">{totalPages}</span>
+              </p>
+
+              <div className="flex items-center gap-1.5">
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  disabled={currentPage <= 1}
+                  onClick={() => handlePageChange(currentPage - 1)}
+                  className="min-h-10 gap-1 rounded-xl px-3"
+                >
+                  <ChevronLeft className="size-4" />
+                  <span className="hidden sm:inline">Prev</span>
+                </Button>
+
+                {Array.from({ length: totalPages }, (_, i) => i + 1).map((pageNum) => (
+                  <Button
+                    key={pageNum}
+                    type="button"
+                    variant={pageNum === currentPage ? "default" : "outline"}
+                    size="sm"
+                    onClick={() => handlePageChange(pageNum)}
+                    aria-current={pageNum === currentPage ? "page" : undefined}
+                    className="size-10 rounded-xl p-0 text-sm font-semibold"
+                  >
+                    {pageNum}
+                  </Button>
+                ))}
+
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  disabled={currentPage >= totalPages}
+                  onClick={() => handlePageChange(currentPage + 1)}
+                  className="min-h-10 gap-1 rounded-xl px-3"
+                >
+                  <span className="hidden sm:inline">Next</span>
+                  <ChevronRight className="size-4" />
+                </Button>
+              </div>
+            </nav>
+          )}
         </div>
       </div>
     </main>
