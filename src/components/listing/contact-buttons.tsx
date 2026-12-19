@@ -1,7 +1,7 @@
 "use client";
 
 import type { MouseEvent } from "react";
-import { Phone, MessageCircle } from "lucide-react";
+import { PhoneCall, MessageCircle } from "lucide-react";
 import { toast } from "sonner";
 import { useMockStore } from "@/lib/mock/store";
 import type { Listing } from "@/lib/mock/types";
@@ -48,14 +48,14 @@ export function ContactButtons({
 
   if (variant === "icon") {
     return (
-      <div className={cn("flex items-center gap-1.5", className)}>
+      <div className={cn("grid grid-cols-2 gap-2", className)}>
         <a
           href={`tel:${phone}`}
           onClick={handleCall}
           aria-label={`Call seller about ${listing.goat.name}`}
-          className="inline-flex min-h-11 min-w-11 flex-1 items-center justify-center gap-1.5 rounded-lg border border-stone-200 bg-white px-2.5 text-xs font-semibold text-stone-800 transition-colors hover:bg-stone-50"
+          className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-stone-200 bg-white px-2 text-xs font-semibold text-stone-800 transition-colors hover:bg-stone-50"
         >
-          <Phone className="size-4 text-primary" />
+          <PhoneCall className="size-4 shrink-0 text-primary" />
           <span className="hidden sm:inline">Call</span>
         </a>
         <a
@@ -64,9 +64,9 @@ export function ContactButtons({
           rel="noopener noreferrer"
           onClick={handleWhatsApp}
           aria-label={`WhatsApp seller about ${listing.goat.name}`}
-          className="inline-flex min-h-11 min-w-11 flex-1 items-center justify-center gap-1.5 rounded-lg bg-green-700 px-2.5 text-xs font-semibold text-white transition-colors hover:bg-green-800"
+          className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-green-700 px-2 text-xs font-semibold text-white transition-colors hover:bg-green-800"
         >
-          <MessageCircle className="size-4" />
+          <MessageCircle className="size-4 shrink-0" />
           <span className="hidden sm:inline">WhatsApp</span>
         </a>
       </div>
@@ -87,7 +87,7 @@ export function ContactButtons({
         onClick={handleCall}
         className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-stone-300 bg-white px-4 text-base font-semibold text-stone-900 transition-colors hover:bg-stone-50"
       >
-        <Phone className="size-4 text-primary" />
+        <PhoneCall className="size-4 shrink-0 text-primary" />
         <span>Call Seller</span>
       </a>
       <a

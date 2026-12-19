@@ -2,7 +2,7 @@
 
 import { use } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Copy, Share2, Download, ArrowLeft } from "lucide-react";
+import { Copy, MessageCircle, Download, ArrowLeft } from "lucide-react";
 import { toast } from "sonner";
 import { Link } from "@/lib/i18n";
 import { getFarmById, getListingById } from "@/lib/mock/api";
@@ -81,7 +81,7 @@ export default function SellerPassportPreviewPage({
             rel="noopener noreferrer"
             className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-green-700 px-4 text-sm font-semibold text-white hover:bg-green-800"
           >
-            <Share2 className="size-4" />
+            <MessageCircle className="size-4" />
             Share on WhatsApp
           </a>
           <Button
